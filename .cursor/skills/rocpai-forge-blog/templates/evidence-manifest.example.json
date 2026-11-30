@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "article": {
+    "category": "PhysicalAI",
+    "slug": "example-runtime-qualification",
+    "date": "2026-11-30",
+    "tags": ["ROCm", "VLA"],
+    "title_zh": "示例运行时资格验证",
+    "title_en": "Example Runtime Qualification",
+    "author": "Example Team",
+    "audience": ["ML engineers", "runtime maintainers"],
+    "publish": false
+  },
+  "sources": {
+    "project_page": "my-projects/example/index.md",
+    "evidence_json": "my-projects/example/evidence/qualification.json",
+    "raw_record": "raw/articles/example-qualification.md"
+  },
+  "claims": [
+    {
+      "id": "RESULT_TIME",
+      "pointer": "/qualification/warm/inference_seconds",
+      "expected": 1.5,
+      "scope": "one verified warm run",
+      "unit": "seconds",
+      "hardware": "example accelerator",
+      "runtime": "example runtime release",
+      "caveat": "stage timing is not full command wall time",
+      "required_in": ["README.md", "README-details.md"],
+      "value_aliases": ["1.500 s", "1.5 seconds"]
+    }
+  ],
+  "story": {
+    "problem": "Establish whether one documented inference path runs.",
+    "result": "The selected path completed in the recorded scope.",
+    "boundary": "This record does not establish a cross-platform benchmark.",
+    "rejected_claims": ["The selected platform is the fastest implementation."]
+  },
+  "media": [
+    {
+      "source": "raw/assets/example-result.png",
+      "destination": "assets/images/example-result.png",
+      "public_safe": true,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ]
+}

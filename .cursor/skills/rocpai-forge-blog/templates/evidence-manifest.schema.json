@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rocpai-forge.github.io/schemas/evidence-manifest.schema.json",
+  "title": "Evidence-to-blog manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "article", "sources", "claims", "story", "media"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "article": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "slug", "date", "tags", "title_zh", "title_en", "author", "audience", "publish"],
+      "properties": {
+        "category": {"type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9_-]*[A-Za-z0-9])?$"},
+        "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "tags": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "title_zh": {"type": "string", "minLength": 1},
+        "title_en": {"type": "string", "minLength": 1},
+        "author": {"type": "string", "minLength": 1},
+        "audience": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "publish": {"type": "boolean"}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_page", "evidence_json", "raw_record"],
+      "properties": {
+        "project_page": {"$ref": "#/$defs/repoPath"},
+        "evidence_json": {"$ref": "#/$defs/repoPath"},
+        "raw_record": {"$ref": "#/$defs/repoPath"}
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "pointer", "scope", "unit", "hardware", "runtime", "caveat", "required_in", "value_aliases"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
+          "pointer": {"type": "string", "pattern": "^(?:$|/(?:[^~]|~[01])*(?:/(?:[^~]|~[01])*)*)$"},
+          "expected": {"type": ["string", "number", "boolean", "null"]},
+          "scope": {"type": "string", "minLength": 1},
+          "unit": {"type": "string", "minLength": 1},
+          "hardware": {"type": "string", "minLength": 1},
+          "runtime": {"type": "string", "minLength": 1},
+          "caveat": {"type": "string"},
+          "required_in": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["README.md", "README-details.md"]}
+          },
+          "value_aliases": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["problem", "result", "boundary", "rejected_claims"],
+      "properties": {
+        "problem": {"type": "string", "minLength": 1},
+        "result": {"type": "string", "minLength": 1},
+        "boundary": {"type": "string", "minLength": 1},
+        "rejected_claims": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "destination", "public_safe", "sha256"],
+        "properties": {
+          "source": {"$ref": "#/$defs/repoPath"},
+          "destination": {"type": "string", "pattern": "^assets/(?:images|videos|gifs|code)/(?!.*(?:^|/)\\.\\.(?:/|$))[^/]+(?:/[^/]+)*$"},
+          "public_safe": {"const": true},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "repoPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:[\\\\/])(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    }
+  }
+}
