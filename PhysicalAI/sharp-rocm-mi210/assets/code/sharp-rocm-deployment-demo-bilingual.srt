@@ -1,0 +1,19 @@
+1
+00:00:02,000 --> 00:00:13,833
+SHARP reconstructs a metric 3D Gaussian scene from a single RGB image. In this demonstration, the network runs on an AMD Instinct MI210 through PyTorch ROCm.
+SHARP 从单张 RGB 图像重建具有度量尺度的 3D 高斯场景。本次演示在 AMD Instinct MI210 上通过 PyTorch ROCm 运行。
+
+2
+00:00:13,833 --> 00:00:25,267
+The output is not a depth map alone. It contains more than one million Gaussian splats, allowing nearby camera motion and visible parallax around the mug, table, and background.
+输出并非只有深度图，而是包含超过一百万个高斯点，可生成相邻视角，并呈现杯子、桌面与背景之间的视差。
+
+3
+00:00:25,267 --> 00:00:38,367
+Here, the same camera trajectory is shown as a photorealistic RGB view and as predicted metric depth. The scene structure is recognizable, while softened edges reveal the limits of single-image reconstruction.
+这里以 RGB 新视角和预测度量深度展示同一条相机轨迹。场景结构清晰可辨，边缘软化也反映了单图重建的局限。
+
+4
+00:00:38,367 --> 00:00:51,433
+Prediction completed on the MI210. The trajectory renderer used by SHARP currently depends on CUDA, so this visualization was rendered on an NVIDIA A30. The deployment boundary is shown explicitly.
+3DGS 预测在 MI210 上完成。SHARP 当前使用的轨迹渲染器依赖 CUDA，因此该可视化由 NVIDIA A30 完成，并明确标注部署边界。

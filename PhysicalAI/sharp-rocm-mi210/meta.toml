@@ -1,0 +1,7 @@
+slug = "sharp-rocm-mi210"
+date = 2026-11-30
+author = "rocPAI-Forge <Alex He>"
+tags = ["ROCm", "3DGS", "SHARP", "MI210"]
+title_zh = "SHARP 单图 3DGS：在 MI210/ROCm 上完成预测资格验证"
+title_en = "SHARP Single-Image 3DGS: Qualifying Prediction on MI210/ROCm"
+publish = true
