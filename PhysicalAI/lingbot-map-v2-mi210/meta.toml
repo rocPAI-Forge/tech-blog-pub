@@ -1,0 +1,7 @@
+slug = "lingbot-map-v2-mi210"
+date = 2026-11-30
+author = "rocPAI-Forge <Alex He>"
+tags = ["ROCm", "MI210", "vLLM", "Triton", "SLAM"]
+title_zh = "LingBot Map 2.0：MI210 上的可部署优化实践"
+title_en = "LingBot Map 2.0: Deployable Optimization on MI210"
+publish = true

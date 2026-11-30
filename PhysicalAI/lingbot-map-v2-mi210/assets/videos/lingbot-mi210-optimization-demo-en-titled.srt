@@ -1,0 +1,27 @@
+1
+00:00:02,150 --> 00:00:16,918
+We pushed LingBot Map 2.0 on a single AMD MI210 from four point zero five frames per second over the complete stream, to nearly ten FPS on a typical frame. The result came from a verifiable optimization chain, not one isolated trick.
+
+2
+00:00:17,718 --> 00:00:33,182
+The baseline averaged two hundred forty-six point seven five milliseconds per frame. Profiling showed that paged attention, with five hundred eighty-one queries, sixteen heads, sixty-four dimensions, and five hundred seventy-six pages, was the largest measured bottleneck.
+
+3
+00:00:33,985 --> 00:00:48,335
+We built an exact-shape Triton kernel for GFX nine zero A. Historical context is split into partitions of four thousand six hundred eight tokens. The first nine use vector page lookup; the tail fuses the current key and value exactly once.
+
+4
+00:00:49,152 --> 00:01:03,479
+Each partition emits a local maximum, exponential sum, and weighted value sum, then an online softmax reducer merges them. All partial statistics use F P thirty-two, preventing F P sixteen overflow during long accumulations.
+
+5
+00:01:04,286 --> 00:01:19,832
+Next, we compiled the DPT and Camera Block paths separately and bound the Inductor and Triton persistent caches. Typical median latency fell from roughly two hundred forty-seven milliseconds to about one hundred two milliseconds: nearly a two point five times improvement.
+
+6
+00:01:20,632 --> 00:01:37,641
+The deployment wrapper rejects root, exposes only the target MI210, and mounts source plus compilation cache read-only. A manifest binds the image, runtime, backend, GPU, and cache identity. Outputs are validated in quarantine before atomic no-replace publication.
+
+7
+00:01:38,441 --> 00:01:55,682
+But we did not claim sustained ten FPS. Complete-stream throughput remains between eight point eight four and nine point one two FPS, with every tail-latency spike preserved. The accurate conclusion is: typical frames approach ten FPS; stable ten FPS qualification was rejected.
