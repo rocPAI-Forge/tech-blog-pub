@@ -1,0 +1,7 @@
+slug = "lingbot-map-v2-mi300x"
+date = 2026-12-12
+author = "Alex He"
+tags = ["ROCm","MI300X","Triton","SLAM"]
+title_zh = "LingBot-Map v2 在单张 MI300X 上从约 25 FPS 到约 48 FPS"
+title_en = "LingBot-Map v2 on one MI300X, from about 25 to about 48 FPS"
+publish = true
