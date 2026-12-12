@@ -1,0 +1,7 @@
+slug = "abot-recon-mi300x"
+date = 2026-12-12
+author = "rocPAI-Forge <Alex He>"
+tags = ["ROCm", "MI300X", "SLAM", "3D Reconstruction"]
+title_zh = "ABot-Recon 在单张 MI300X 上达到 50 FPS"
+title_en = "ABot-Recon at 50 FPS on one MI300X"
+publish = true
